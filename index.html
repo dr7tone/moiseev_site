@@ -3,150 +3,579 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Личный сайт</title>
-    <link rel="stylesheet" href="static/style.css">
+    <meta name="description" content="Сайт-визитка Александра Моисеева — студента ГУАП, направления 09.03.03 «Прикладная информатика», программы «Прикладной искусственный интеллект и наука о данных».">
+    <meta name="theme-color" content="#ff7a00">
+    <title>Александр Моисеев — сайт-визитка</title>
+    <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="static/style.css?v=20261130">
 </head>
-<body>
-    <div style="background:#ff7a00;color:#fff;text-align:center;padding:14px 20px;font:700 20px/1.4 Arial,sans-serif;letter-spacing:0.3px;">
-        Обновлено через CI/CD
-    </div>
-    <div id="successModal" class="modal-overlay" style="display: none;">
+<body class="home-page">
+
+    <!-- Модальное окно после успешной проверки формы -->
+    <div id="successModal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
-            <button class="modal-close" id="modalCloseBtn">&times;</button>
-            <div class="modal-icon">✅</div>
-            <h2 class="modal-title">Отлично!</h2>
-            <p class="modal-message" id="modalMessage">Сообщение успешно отправлено. Я свяжусь с вами в ближайшее время.</p>
-            <button class="btn modal-btn" id="modalOkBtn">Хорошо</button>
+            <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Закрыть окно">&times;</button>
+            <div class="modal-icon">✓</div>
+            <h2 class="modal-title" id="modalTitle">Форма заполнена верно</h2>
+            <p class="modal-message" id="modalMessage">Осталось отправить письмо — откроется почтовый клиент с готовым текстом.</p>
+            <a class="btn modal-btn" id="mailtoBtn" href="mailto:a.moiseevd@gmail.com">Открыть письмо</a>
         </div>
     </div>
-    <header class="header">
-        <div class="container header-container">
-            <div class="header-info">
-                <h1 class="name">Александр Моисеев</h1>
-                <p class="title">Программист · Писатель</p>
-                <p class="description">Гений, плейбой, почти миллионер и человек с большим самомнением.</p>
-                <p class="description">Люблю котов и хороший диалог.</p>
-                <div class="contacts">
-                    <a href="mailto:a.moiseevd@gmail.com">a.moiseevd@gmail.com</a>
-                    <span>|</span>
-                    <a href="tel:+79278744777">+7 927 874-47-77</a>
-                    <span>|</span>
-                    <a href="https://github.com/dr7tone" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </div>
-            <div class="header-photo">
-                <img src="static/I.jpg" alt="Фотография">
-            </div>
+
+    <!-- Навигация -->
+    <header class="site-nav" id="siteNav">
+        <div class="container nav-inner">
+            <a class="brand" href="#home" aria-label="Александр Моисеев — на главную">
+                <span class="brand-mark">АМ</span>
+                <span class="brand-text">Александр Моисеев<small>сайт-визитка</small></span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+                <a href="#home" class="active">Главная</a>
+                <a href="#about">Обо мне</a>
+                <a href="#portfolio">Портфолио</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
         </div>
     </header>
-    <section class="works">
-        <div class="container">
-            <h2 class="section-title">Мои работы</h2>
-            <div class="works-grid">
-                <div class="work-card">
-                    <div class="work-image" style="background-image: url('static/kdm_cart_bot.jpg');"></div>
-                    <div class="work-info">
-                        <h3>Lego collector cards bot</h3>
-                        <p>Бот для коллекционирования карточек лего с встроенной функцией боев на этих карточках</p>
-                        <a href="static/kdm_cart_bot.html" class="btn">Подробнее</a>
+
+    <main>
+        <!-- Главный экран -->
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Сайт-визитка · ГУАП · 2026</p>
+                    <h1>Александр<br><span>Моисеев</span></h1>
+                    <p class="hero-role">Программист · писатель · будущий ML-инженер</p>
+                    <p class="hero-lead">
+                        Мне интересно превращать данные в понятные решения и создавать вещи,
+                        которыми удобно пользоваться. Учусь на стыке программирования,
+                        математики и анализа данных — и рассказываю об этом здесь.
+                    </p>
+
+                    <div class="hero-meta">
+                        <span class="meta-pill">Группа 4614</span>
+                        <span class="meta-pill">09.03.03 «Прикладная информатика»</span>
+                        <span class="meta-pill">Прикладной ИИ и наука о данных</span>
                     </div>
-                </div>
-                <div class="work-card">
-                    <div class="work-image" style="background-image: url('static/человек\ в\ малиновом\ костюме.png');"></div>
-                    <div class="work-info">
-                        <h3>Человек в малиновом костюме</h3>
-                        <p>Повесть собственного сочинения</p>
-                        <a href="static/book.html" class="btn">Подробнее</a>
+
+                    <div class="hero-actions">
+                        <a href="#about" class="btn">Познакомиться</a>
+                        <a href="#contacts" class="btn btn-ghost">Связаться</a>
                     </div>
+
+                    <div class="hero-contacts">
+                        <a href="mailto:a.moiseevd@gmail.com">a.moiseevd@gmail.com</a>
+                        <a href="tel:+79278744777">+7 927 874-47-77</a>
+                        <a href="https://github.com/dr7tone" target="_blank" rel="noopener">github.com/dr7tone</a>
+                    </div>
+
+                    <p class="hero-status"><span class="status-dot" aria-hidden="true"></span> Открыт к стажировкам и учебным проектам</p>
                 </div>
-                <div class="work-card">
-                    <div class="work-image" style="background-image: url('static/ShowMir.jpg');"></div>
-                    <div class="work-info">
-                        <h3>Система управления поинтами (СУП)</h3>
-                        <p>Сервис для фестиваля игр и косплея <a href="https://t.me/showmir">"ШоуМир"</a></p>
-                        <a href="static/SYP.html" class="btn">Подробнее</a>
+
+                <div class="hero-photo-wrap">
+                    <div class="hero-photo">
+                        <img src="static/I.jpg" alt="Фотография Александра Моисеева" width="640" height="640">
+                    </div>
+                    <div class="photo-badge">
+                        <strong>09.03.03</strong>
+                        <span>Прикладная информатика</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-    <section class="contact">
-        <div class="container">
-            <h2 class="section-title">Связаться со мной</h2>
-            <form class="contact-form" action="/feedback/" method="post">
-                <div class="form-group">
-                    <label for="name">Ваше имя</label>
-                    <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+        </section>
+
+        <!-- Обо мне -->
+        <section class="section section-alt" id="about">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Обо мне</p>
+                    <h2>Человек, данные и немного кода</h2>
+                    <p class="section-lead">
+                        Коротко о себе, о том, как я понимаю свою образовательную программу,
+                        почему выбрал её и куда хочу двигаться дальше.
+                    </p>
                 </div>
-                <div class="form-group">
-                    <label for="phone">Номер телефона</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+7 912 345-67-89" required>
+
+                <div class="about-grid">
+                    <div class="about-story">
+                        <article class="story-block">
+                            <h3><span>01</span> Кто я</h3>
+                            <p>
+                                Меня зовут Моисеев Александр Дмитриевич. Я студент группы 4614
+                                направления подготовки 09.03.03 «Прикладная информатика».
+                                Образовательная программа — «Прикладной искусственный интеллект
+                                и наука о данных», ГУАП, Санкт-Петербург. Совмещаю учёбу
+                                с собственными проектами: от Telegram-ботов и веб-приложений
+                                до художественной прозы.
+                            </p>
+                        </article>
+
+                        <article class="story-block">
+                            <h3><span>02</span> Как я понимаю программу</h3>
+                            <p>
+                                Для меня «Прикладной искусственный интеллект и наука о данных» —
+                                это дисциплина о полном цикле работы с информацией. Сначала данные
+                                нужно собрать, очистить и разметить, затем — исследовать, найти
+                                закономерности и построить модель, а после — проверить её качество
+                                и аккуратно встроить в работающий продукт. Программа соединяет
+                                несколько направлений: программирование и алгоритмы, математику
+                                и статистику, машинное обучение, инженерию данных и работу
+                                с инфраструктурой.
+                            </p>
+                            <p>
+                                Наиболее перспективным мне кажется применение ИИ там, где решение
+                                помогает человеку: рекомендательные системы, обработка естественного
+                                языка, компьютерное зрение и анализ больших массивов информации.
+                                Ценность программы я вижу не в изучении отдельных инструментов,
+                                а в умении выбирать задачу, проверять гипотезы и отвечать
+                                за результат.
+                            </p>
+                        </article>
+
+                        <article class="story-block">
+                            <h3><span>03</span> Почему эта программа</h3>
+                            <p>
+                                Мне всегда нравилось понимать, как устроены вещи, и проверять идеи
+                                на практике. До поступления я писал код, делал ботов и небольшие
+                                сайты, а ещё пробовал себя в литературе. Когда выбирал направление,
+                                хотел найти область, где программирование соединяется
+                                с исследованием и не сводится к повторению готовых шаблонов.
+                                Искусственный интеллект и анализ данных привлекли именно этой
+                                комбинацией: нужно уметь программировать, разбираться в математике
+                                и при этом задавать вопросы к данным. Ещё один важный аргумент —
+                                широкая сфера применения: полученные навыки пригодятся
+                                и в промышленной разработке, и в науке, и в собственных проектах.
+                            </p>
+                        </article>
+
+                        <article class="story-block">
+                            <h3><span>04</span> Профессиональные планы</h3>
+                            <p>
+                                После университета я хочу работать в сфере машинного обучения
+                                и анализа данных — например, ML-инженером или аналитиком данных.
+                                Мне интересны задачи, где нужно довести модель от идеи
+                                до внедрения: подготовить данные, выбрать подход, оценить качество
+                                и объяснить результат заказчику. В ближайшие годы планирую углубить
+                                Python и математику, освоить PyTorch и практики MLOps, пройти
+                                стажировку в IT-компании и собрать портфолио из нескольких
+                                законченных проектов. В более далёкой перспективе — работать
+                                в сильной команде над продуктом, который использует ИИ, или
+                                запустить собственный проект на стыке данных и образования.
+                            </p>
+                        </article>
+
+                        <article class="story-block">
+                            <h3><span>05</span> Навыки и опыт</h3>
+                            <p>
+                                В школе и университете я освоил Python, основы Flask, SQL
+                                и SQLite, вёрстку на HTML и CSS, JavaScript, Git и GitHub Actions,
+                                Docker и Linux; для тестирования API использую Postman. Мне
+                                нравится делать законченные вещи: Telegram-бота для коллекционных
+                                карточек Lego, систему управления поинтами для фестиваля
+                                «ШоуМир», этот сайт с автоматической публикацией. Отдельное
+                                удовольствие — писать тексты: повесть «Человек в малиновом
+                                костюме» научила меня структуре и вниманию к деталям.
+                            </p>
+                        </article>
+                    </div>
+
+                    <aside class="about-side">
+                        <figure class="ai-card">
+                            <img src="static/ai-network.svg" alt="Схема: данные, модель и решение" width="560" height="420">
+                            <figcaption>От данных — к модели и решению</figcaption>
+                        </figure>
+
+                        <div class="side-card">
+                            <h3>Навыки и инструменты</h3>
+                            <div class="chips">
+                                <span class="chip">Python</span>
+                                <span class="chip">Flask</span>
+                                <span class="chip">SQL · SQLite</span>
+                                <span class="chip">HTML5</span>
+                                <span class="chip">CSS3</span>
+                                <span class="chip">JavaScript</span>
+                                <span class="chip">Git</span>
+                                <span class="chip">GitHub Actions</span>
+                                <span class="chip">Docker</span>
+                                <span class="chip">Linux</span>
+                                <span class="chip">Postman</span>
+                            </div>
+                            <p class="side-note">
+                                <strong>Сейчас изучаю:</strong> машинное обучение, статистику,
+                                PyTorch и основы MLOps.
+                            </p>
+                        </div>
+                    </aside>
                 </div>
-                <div class="form-group">
-                    <label for="message">Сообщение</label>
-                    <textarea id="message" rows="5" name="message" placeholder="Ваше сообщение..." required></textarea>
+
+                <div class="achievements">
+                    <div class="achievements-head">
+                        <h3>Достижения и профильные мероприятия</h3>
+                        <p>
+                            Профильных олимпиад, публикаций и сертификатов у меня пока нет —
+                            я только начинаю этот путь. Считаю своими достижениями законченные
+                            проекты и готовность учиться дальше.
+                        </p>
+                    </div>
+
+                    <div class="achievement-grid">
+                        <article class="achievement-card">
+                            <h4>Проекты и практика</h4>
+                            <ul>
+                                <li>Telegram-бот Lego collector cards с механикой боёв — 2025–2026.</li>
+                                <li>Система управления поинтами для фестиваля «ШоуМир» — 2026.</li>
+                                <li>Сайт-портфолио с автодеплоем через GitHub Actions — 2026.</li>
+                            </ul>
+                        </article>
+
+                        <article class="achievement-card">
+                            <h4>Обучение</h4>
+                            <ul>
+                                <li>Учебные курсы по Python, базам данных и веб-разработке.</li>
+                                <li>Практика по Docker, CI/CD, Linux и тестированию API.</li>
+                                <li>Самостоятельное изучение основ машинного обучения.</li>
+                            </ul>
+                        </article>
+
+                        <article class="achievement-card">
+                            <h4>Планы на 2027</h4>
+                            <ul>
+                                <li>Участие в хакатонах и IT-соревнованиях.</li>
+                                <li>Профильные курсы и воркшопы по ИИ и анализу данных.</li>
+                                <li>Первые публичные проекты и выступления на конференциях.</li>
+                            </ul>
+                        </article>
+                    </div>
                 </div>
-                <button type="submit" class="btn btn-submit">Отправить</button>
-            </form>
-        </div>
-    </section>
+            </div>
+        </section>
+
+        <!-- Портфолио -->
+        <section class="section portfolio-section" id="portfolio">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Портфолио</p>
+                    <h2>Проекты, в которые я вложил время</h2>
+                    <p class="section-lead">
+                        Здесь собраны работы разных жанров: от кода и интерфейсов
+                        до текста и организации фестивального сервиса.
+                    </p>
+                </div>
+
+                <div class="works-grid">
+                    <article class="work-card">
+                        <div class="work-image" style="background-image: url('static/kdm_cart_bot.jpg');"></div>
+                        <div class="work-info">
+                            <h3>Lego collector cards bot</h3>
+                            <p>Бот для коллекционирования карточек Lego с встроенной функцией боёв на этих карточках.</p>
+                            <a href="static/kdm_cart_bot.html" class="btn">Подробнее</a>
+                        </div>
+                    </article>
+
+                    <article class="work-card">
+                        <div class="work-image" style="background-image: url('static/человек%20в%20малиновом%20костюме.png');"></div>
+                        <div class="work-info">
+                            <h3>Человек в малиновом костюме</h3>
+                            <p>Повесть собственного сочинения — опыт работы с текстом, композицией и вниманием к деталям.</p>
+                            <a href="static/book.html" class="btn">Подробнее</a>
+                        </div>
+                    </article>
+
+                    <article class="work-card">
+                        <div class="work-image" style="background-image: url('static/ShowMir.jpg');"></div>
+                        <div class="work-info">
+                            <h3>Система управления поинтами (СУП)</h3>
+                            <p>Сервис для фестиваля игр и косплея <a href="https://t.me/showmir" target="_blank" rel="noopener">«ШоуМир»</a>.</p>
+                            <a href="static/SYP.html" class="btn">Подробнее</a>
+                        </div>
+                    </article>
+                </div>
+
+                <h3 class="gallery-title">Галерея</h3>
+                <div class="gallery-grid">
+                    <figure>
+                        <img src="static/kdm_cart_bot.jpg" alt="Интерфейс бота Lego collector cards" loading="lazy">
+                        <figcaption>Lego collector cards bot — карточки и бои</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="static/SYP.png" alt="Экран баланса участника в системе управления поинтами" loading="lazy">
+                        <figcaption>СУП «ШоуМир» — баланс участника</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="static/ShowMir.jpg" alt="Фестиваль игр и косплея «ШоуМир»" loading="lazy">
+                        <figcaption>Фестиваль игр и косплея «ШоуМир»</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="static/человек%20в%20малиновом%20костюме.png" alt="Обложка повести «Человек в малиновом костюме»" loading="lazy">
+                        <figcaption>Обложка повести «Человек в малиновом костюме»</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="section contacts-section" id="contacts">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Контакты</p>
+                    <h2>Давайте познакомимся</h2>
+                    <p class="section-lead">
+                        Открыт к стажировкам, учебным проектам и просто хорошему разговору
+                        о данных, коде и идеях.
+                    </p>
+                </div>
+
+                <div class="contacts-grid">
+                    <form class="contact-form" id="contactForm" action="mailto:a.moiseevd@gmail.com" method="post" enctype="text/plain" novalidate>
+                        <div class="form-group">
+                            <label for="name">Имя</label>
+                            <input type="text" id="name" name="name" placeholder="Как к вам обращаться?" autocomplete="name" required>
+                            <span class="field-error" id="nameError" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+                            <span class="field-error" id="emailError" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Сообщение</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Пара слов о том, зачем вы здесь..." required></textarea>
+                            <span class="field-error" id="messageError" aria-live="polite"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit">Отправить сообщение</button>
+                        <p class="form-note">
+                            Поля проверяются в браузере. После успешной проверки откроется
+                            почтовый клиент с готовым письмом на a.moiseevd@gmail.com.
+                        </p>
+                    </form>
+
+                    <aside class="contact-card">
+                        <h3>Прямые контакты</h3>
+
+                        <a class="contact-line" href="mailto:a.moiseevd@gmail.com">
+                            <span class="contact-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                            </span>
+                            a.moiseevd@gmail.com
+                        </a>
+
+                        <a class="contact-line" href="tel:+79278744777">
+                            <span class="contact-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg>
+                            </span>
+                            +7 927 874-47-77
+                        </a>
+
+                        <div class="social-row">
+                            <a class="social-link" href="https://github.com/dr7tone" target="_blank" rel="noopener" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.6.5.5 5.6.5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.6 18.4.5 12 .5Z"/></svg>
+                            </a>
+                            <a class="social-link" href="https://t.me/showmir" target="_blank" rel="noopener" aria-label="Telegram проекта «ШоуМир»">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.1.9 11.5c-1.1-.4-1.2-1.1.3-1.7L20.4 2.7c1-.4 1.8.2 1.5 1.6Z"/></svg>
+                            </a>
+                        </div>
+
+                        <div class="qr-block">
+                            <img src="static/qr-site.png" alt="QR-код для перехода на сайт-визитку" width="518" height="518" loading="lazy">
+                            <p>Наведите камеру телефона, чтобы открыть сайт</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Футер -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Александр Моисеев. Все права защищены.</p>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="#home">
+                    <span class="brand-mark">АМ</span>
+                    <span class="brand-text">Александр Моисеев<small>сайт-визитка</small></span>
+                </a>
+                <p>&copy; 2026 Александр Моисеев.<br>Все права защищены.</p>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Разделы</h4>
+                <a href="#home">Главная</a>
+                <a href="#about">Обо мне</a>
+                <a href="#portfolio">Портфолио</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+
+            <div class="footer-contacts">
+                <h4>Связаться</h4>
+                <a href="mailto:a.moiseevd@gmail.com">a.moiseevd@gmail.com</a>
+                <a href="tel:+79278744777">+7 927 874-47-77</a>
+                <div class="footer-socials">
+                    <a class="social-link" href="https://github.com/dr7tone" target="_blank" rel="noopener" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.6.5.5 5.6.5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.6 18.4.5 12 .5Z"/></svg>
+                    </a>
+                    <a class="social-link" href="https://t.me/showmir" target="_blank" rel="noopener" aria-label="Telegram проекта «ШоуМир»">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.1.9 11.5c-1.1-.4-1.2-1.1.3-1.7L20.4 2.7c1-.4 1.8.2 1.5 1.6Z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <span>Сделано вручную: HTML, CSS, JavaScript</span>
+            <span>Опубликовано на GitHub Pages</span>
         </div>
     </footer>
+
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const form = document.querySelector('.contact-form');
+        document.addEventListener('DOMContentLoaded', function () {
+            const nav = document.getElementById('siteNav');
+            const toggle = document.getElementById('navToggle');
+            const links = document.getElementById('navLinks');
+            const navAnchors = links ? Array.from(links.querySelectorAll('a')) : [];
+
+            // Мобильное меню
+            if (toggle && links) {
+                toggle.addEventListener('click', function () {
+                    const open = links.classList.toggle('open');
+                    toggle.setAttribute('aria-expanded', String(open));
+                    toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+                });
+
+                navAnchors.forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        links.classList.remove('open');
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Открыть меню');
+                    });
+                });
+            }
+
+            // Тень у навигации при прокрутке и подсветка активного раздела
+            const sections = Array.from(document.querySelectorAll('main section[id]'));
+            function onScroll() {
+                nav.classList.toggle('scrolled', window.scrollY > 8);
+                let current = sections[0];
+                sections.forEach(function (section) {
+                    if (window.scrollY + 130 >= section.offsetTop) {
+                        current = section;
+                    }
+                });
+                navAnchors.forEach(function (link) {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + current.id);
+                });
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            // Валидация формы
+            const form = document.getElementById('contactForm');
             const modal = document.getElementById('successModal');
             const modalMessage = document.getElementById('modalMessage');
-            const closeBtns = [
-                document.getElementById('modalCloseBtn'),
-                document.getElementById('modalOkBtn')
-            ];
+            const mailtoBtn = document.getElementById('mailtoBtn');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const messageError = document.getElementById('messageError');
+
+            function setError(input, errorNode, message) {
+                errorNode.textContent = message || '';
+                input.classList.toggle('invalid', Boolean(message));
+                input.setAttribute('aria-invalid', message ? 'true' : 'false');
+            }
+
+            function validateName() {
+                const value = nameInput.value.trim();
+                if (value.length < 2) {
+                    setError(nameInput, nameError, 'Укажите имя — хотя бы два символа.');
+                    return false;
+                }
+                setError(nameInput, nameError, '');
+                return true;
+            }
+
+            function validateEmail() {
+                const value = emailInput.value.trim();
+                // Проверка наличия @ и точки в доменной части
+                const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+                if (!ok) {
+                    setError(emailInput, emailError, 'Введите корректный email, например name@example.com.');
+                    return false;
+                }
+                setError(emailInput, emailError, '');
+                return true;
+            }
+
+            function validateMessage() {
+                const value = messageInput.value.trim();
+                if (value.length < 10) {
+                    setError(messageInput, messageError, 'Сообщение должно содержать не меньше 10 символов.');
+                    return false;
+                }
+                setError(messageInput, messageError, '');
+                return true;
+            }
+
+            [nameInput, emailInput, messageInput].forEach(function (input) {
+                if (input) {
+                    input.addEventListener('blur', function () {
+                        if (input === nameInput) validateName();
+                        if (input === emailInput) validateEmail();
+                        if (input === messageInput) validateMessage();
+                    });
+                }
+            });
+
+            if (form) {
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const ok = [validateName(), validateEmail(), validateMessage()].every(Boolean);
+                    if (!ok) {
+                        const firstInvalid = form.querySelector('.invalid');
+                        if (firstInvalid) firstInvalid.focus();
+                        return;
+                    }
+
+                    const subject = encodeURIComponent('Сообщение с сайта-визитки');
+                    const body = encodeURIComponent(
+                        'Имя: ' + nameInput.value.trim() + '\n' +
+                        'Email: ' + emailInput.value.trim() + '\n\n' +
+                        messageInput.value.trim()
+                    );
+                    mailtoBtn.href = 'mailto:a.moiseevd@gmail.com?subject=' + subject + '&body=' + body;
+                    modal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                    modalMessage.textContent = 'Проверка пройдена. Нажмите «Открыть письмо», чтобы отправить сообщение через почтовый клиент.';
+                    requestAnimationFrame(function () { mailtoBtn.focus(); });
+                });
+            }
+
             function closeModal() {
                 modal.style.display = 'none';
+                document.body.style.overflow = '';
+                const submitBtn = form ? form.querySelector('.btn-submit') : null;
+                if (submitBtn) submitBtn.focus();
             }
-            closeBtns.forEach(btn => {
-                if (btn) {
-                    btn.addEventListener('click', closeModal);
-                }
-            });
-            modal.addEventListener('click', function(event) {
-                if (event.target === modal) {
-                    closeModal();
-                }
-            });
-            if (form) {
-                form.addEventListener('submit', function(event) {
-                    event.preventDefault();
 
-                    const formData = new FormData(form);
-
-                    fetch('/feedback/', {
-                        method: 'POST',
-                        body: formData
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.status === 'success') {
-                            modalMessage.textContent = data.message || 'Сообщение успешно отправлено. Я свяжусь с вами в ближайшее время.';
-                            modal.style.display = 'flex';
-                            form.reset();
-                        } else {
-                            alert('❌ ' + (data.message || 'Что-то пошло не так.'));
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Ошибка:', error);
-                        alert('❌ Ошибка сети. Проверьте соединение.');
-                    });
+            const closeBtn = document.getElementById('modalCloseBtn');
+            if (closeBtn) closeBtn.addEventListener('click', closeModal);
+            if (modal) {
+                modal.addEventListener('click', function (event) {
+                    if (event.target === modal) closeModal();
+                });
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && modal.style.display !== 'none') closeModal();
                 });
             }
         });
     </script>
-
 </body>
 </html>

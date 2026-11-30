@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-labelledby="aiTitle aiDesc">
+  <title id="aiTitle">Схема нейронной сети</title>
+  <desc id="aiDesc">Абстрактная схема, показывающая путь от данных через модель к решению</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171a20"/>
+      <stop offset="1" stop-color="#0d0f13"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff7a00"/>
+      <stop offset="1" stop-color="#ffb066"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff7a00" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff7a00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="560" height="420" rx="28" fill="url(#bg)"/>
+  <circle cx="430" cy="90" r="120" fill="url(#glow)"/>
+  <circle cx="110" cy="330" r="90" fill="url(#glow)" opacity="0.5"/>
+
+  <g stroke="#3a4150" stroke-width="1.5" opacity="0.75">
+    <line x1="110" y1="130" x2="280" y2="90"/>
+    <line x1="110" y1="130" x2="280" y2="175"/>
+    <line x1="110" y1="130" x2="280" y2="260"/>
+    <line x1="110" y1="130" x2="280" y2="340"/>
+    <line x1="110" y1="220" x2="280" y2="90"/>
+    <line x1="110" y1="220" x2="280" y2="175"/>
+    <line x1="110" y1="220" x2="280" y2="260"/>
+    <line x1="110" y1="220" x2="280" y2="340"/>
+    <line x1="110" y1="310" x2="280" y2="90"/>
+    <line x1="110" y1="310" x2="280" y2="175"/>
+    <line x1="110" y1="310" x2="280" y2="260"/>
+    <line x1="110" y1="310" x2="280" y2="340"/>
+    <line x1="280" y1="90" x2="455" y2="175"/>
+    <line x1="280" y1="175" x2="455" y2="175"/>
+    <line x1="280" y1="260" x2="455" y2="175"/>
+    <line x1="280" y1="90" x2="455" y2="270"/>
+    <line x1="280" y1="175" x2="455" y2="270"/>
+    <line x1="280" y1="260" x2="455" y2="270"/>
+    <line x1="280" y1="340" x2="455" y2="270"/>
+  </g>
+
+  <g>
+    <circle cx="110" cy="130" r="13" fill="url(#accent)"/>
+    <circle cx="110" cy="220" r="13" fill="url(#accent)"/>
+    <circle cx="110" cy="310" r="13" fill="url(#accent)"/>
+  </g>
+
+  <g fill="#f4f6f9">
+    <circle cx="280" cy="90" r="10"/>
+    <circle cx="280" cy="175" r="10"/>
+    <circle cx="280" cy="260" r="10"/>
+    <circle cx="280" cy="340" r="10"/>
+  </g>
+
+  <g fill="#4cc9f0">
+    <circle cx="455" cy="175" r="16"/>
+    <circle cx="455" cy="270" r="16"/>
+  </g>
+
+  <g fill="none" stroke="#ff7a00" stroke-width="2" opacity="0.9">
+    <circle cx="455" cy="175" r="25"/>
+    <circle cx="455" cy="270" r="25"/>
+  </g>
+
+  <g fill="#8b95a5" font-family="Segoe UI, Arial, sans-serif" font-size="11" letter-spacing="2.5" text-anchor="middle">
+    <text x="110" y="375">ДАННЫЕ</text>
+    <text x="280" y="375">МОДЕЛЬ</text>
+    <text x="455" y="315">РЕШЕНИЕ</text>
+  </g>
+
+  <g stroke="#2a2f39" stroke-width="1">
+    <line x1="60" y1="365" x2="500" y2="365"/>
+  </g>
+</svg>
